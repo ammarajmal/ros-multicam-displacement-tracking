@@ -4,6 +4,14 @@ ROS Noetic workspace for a **software-synchronised, multi-camera vision system**
 
 > A. Ajmal, T. Mehmood, J. Won, C. Shim, "A ROS-Based Multi-Camera Framework for Real-Time 3-D Structural Displacement Tracking," *IEEE Access*, vol. 14, pp. 72136–72150, 2026. [doi:10.1109/ACCESS.2026.3692387](https://doi.org/10.1109/ACCESS.2026.3692387)
 
+<table><tr>
+<td width="50%"><img src="docs/figures/setup_shear_building.jpg" alt="Three cameras tracking AprilTag markers on a five-storey shear-building model"></td>
+<td width="50%"><img src="docs/figures/result_cantilever_free_vibration.png" alt="Cantilever free vibration: three cameras overlap the laser displacement sensor"></td>
+</tr><tr>
+<td><sub>Three cameras tracking markers on floors 1, 3 and 5 of a shear-building model.</sub></td>
+<td><sub>Cantilever free vibration: all three cameras overlap the laser displacement sensor (LDS).</sub></td>
+</tr></table>
+
 ## Results (laboratory validation against a laser displacement sensor)
 
 | Metric | Result |
@@ -17,6 +25,8 @@ ROS Noetic workspace for a **software-synchronised, multi-camera vision system**
 Specimens: a cantilever, a box on a shaking table, and a five-storey shear-building model.
 
 ## System
+
+<p align="center"><img src="docs/figures/architecture.png" width="420" alt="System architecture: sensing, estimation, experiment control, post-processing"></p>
 
 ```
  camera i ──► /sony_cam{i}/image_raw ──► AprilTag node ──► /sony_cam{i}/.../fiducial_transforms ─┐
@@ -45,8 +55,8 @@ Specimens: a cantilever, a box on a shaking table, and a five-storey shear-build
 
 ```bash
 # Ubuntu 20.04, ROS Noetic
-git clone --recursive https://github.com/ammarajmal/tesol_ws.git
-cd tesol_ws && rosdep install --from-paths src --ignore-src -y && catkin build
+git clone --recursive https://github.com/ammarajmal/ros-multicam-displacement-tracking.git
+cd ros-multicam-displacement-tracking && rosdep install --from-paths src --ignore-src -y && catkin build
 source devel/setup.bash
 
 # on each camera computer (i = 1, 2, 3)
@@ -61,6 +71,8 @@ rosrun tesol_detect time_sync_logger.py _time_stop:=60
 
 **Ammar Ajmal**, PhD (Chung-Ang University, Seoul), Robotics Perception & Computer Vision Engineer
 [LinkedIn](https://www.linkedin.com/in/ammarajmal) · [Google Scholar](https://scholar.google.com/citations?user=x70zFbcAAAAJ)
+
+Figures: from the IEEE Access paper above and the author's PhD dissertation.
 
 ## License
 
