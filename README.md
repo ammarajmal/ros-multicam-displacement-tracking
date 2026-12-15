@@ -67,6 +67,19 @@ roslaunch tesol_detect use_tesol_april.launch launch_nuc:=sony_cam1 tag_size:=0.
 rosrun tesol_detect time_sync_logger.py _time_stop:=60
 ```
 
+## Offline comparison with a laser reference
+
+`analysis/compare_displacements.py` compares camera displacement CSVs with a laser displacement sensor (LDS) record: it resamples all signals to a common time base and reports MAE, RMSE, bias, correlation and the dominant-frequency difference (JSON, optional plots).
+
+```bash
+python3 analysis/compare_displacements.py --camera-files cam1.csv cam2.csv cam3.csv \
+    --lds-file lds.csv --time-column stamp --value-column x \
+    --lds-time-column stamp --lds-value-column displacement \
+    --time-scale 1e-9 --lds-time-scale 1e-9 --output-dir results --plot
+```
+
+> Note: `max_abs_error` is sensitive to the first and last samples where records do not overlap; trim the records to the common window for a fair peak-error value.
+
 ## Author
 
 **Ammar Ajmal**, PhD (Chung-Ang University, Seoul), Robotics Perception & Computer Vision Engineer
