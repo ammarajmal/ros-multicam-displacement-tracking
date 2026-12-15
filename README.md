@@ -45,8 +45,8 @@ Specimens: a cantilever, a box on a shaking table, and a five-storey shear-build
 
 ```bash
 # Ubuntu 20.04, ROS Noetic
-git clone --recursive https://github.com/ammarajmal/tesol_ws.git
-cd tesol_ws && rosdep install --from-paths src --ignore-src -y && catkin build
+git clone --recursive https://github.com/ammarajmal/ros-multicam-displacement-tracking.git
+cd ros-multicam-displacement-tracking && rosdep install --from-paths src --ignore-src -y && catkin build
 source devel/setup.bash
 
 # on each camera computer (i = 1, 2, 3)
