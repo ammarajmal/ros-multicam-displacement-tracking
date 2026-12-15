@@ -57,8 +57,6 @@ roslaunch tesol_detect use_tesol_april.launch launch_nuc:=sony_cam1 tag_size:=0.
 rosrun tesol_detect time_sync_logger.py _time_stop:=60
 ```
 
-> **Note:** some submodules (`cv_camera`, `camera_info_manager_py`, `charuco_detector`, `charuco_creator`) point to forks that are no longer available. Use the upstream ROS packages until `.gitmodules` is updated.
-
 ## Author
 
 **Ammar Ajmal**, PhD (Chung-Ang University, Seoul), Robotics Perception & Computer Vision Engineer
