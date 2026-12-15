@@ -1,17 +1,17 @@
 [submodule "src/fiducials"]
     path = src/fiducials
-    url = https://github.com/ammarajmal/fiducials
+    url = https://github.com/UbiquityRobotics/fiducials.git
     branch = noetic-devel
 [submodule "src/vision_msgs"]
     path = src/vision_msgs
-    url = https://github.com/ammarajmal/vision_msgs.git
+    url = https://github.com/ros-perception/vision_msgs.git
     branch = noetic-devel
 [submodule "src/camera_info_manager_py"]
     path = src/camera_info_manager_py
     url = https://github.com/ros-perception/camera_info_manager_py.git
 [submodule "src/charuco_calibration"]
 	path = src/charuco_calibration
-	url = https://github.com/ammarajmal/charuco_calibration.git
+	url = https://github.com/CopterExpress/charuco_calibration.git
 [submodule "src/gazebo_apriltag"]
     path = src/gazebo_apriltag
     url = https://github.com/koide3/gazebo_apriltag
