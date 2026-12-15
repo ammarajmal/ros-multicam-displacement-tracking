@@ -4,7 +4,7 @@ ROS Noetic workspace for a **software-synchronised, multi-camera vision system**
 
 > A. Ajmal, T. Mehmood, J. Won, C. Shim, "A ROS-Based Multi-Camera Framework for Real-Time 3-D Structural Displacement Tracking," *IEEE Access*, vol. 14, pp. 72136–72150, 2026. [doi:10.1109/ACCESS.2026.3692387](https://doi.org/10.1109/ACCESS.2026.3692387)
 
-<p align="center"><img src="docs/figures/architecture_dissertation_v4.png" width="540" alt="Architecture: camera nodes with Chrony clocks, ROS processing node (pose estimation, time synchronization, coordinate transform, displacement tracking), GUI, logging and digital twin"></p>
+<p align="center"><img src="docs/figures/architecture.png" width="720" alt="Architecture: camera nodes with Chrony clocks, ROS processing node (pose estimation, time synchronization, coordinate transform, displacement tracking), GUI, logging and digital twin"></p>
 <p align="center"><sub>System architecture (from the PhD dissertation, Fig. 3.1).</sub></p>
 
 ## Results (laboratory validation against a laser displacement sensor)
