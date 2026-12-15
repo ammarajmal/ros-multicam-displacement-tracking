@@ -4,13 +4,8 @@ ROS Noetic workspace for a **software-synchronised, multi-camera vision system**
 
 > A. Ajmal, T. Mehmood, J. Won, C. Shim, "A ROS-Based Multi-Camera Framework for Real-Time 3-D Structural Displacement Tracking," *IEEE Access*, vol. 14, pp. 72136–72150, 2026. [doi:10.1109/ACCESS.2026.3692387](https://doi.org/10.1109/ACCESS.2026.3692387)
 
-<table><tr>
-<td width="50%"><img src="docs/figures/setup_shear_building.jpg" alt="Three cameras tracking AprilTag markers on a five-storey shear-building model"></td>
-<td width="50%"><img src="docs/figures/result_cantilever_free_vibration.png" alt="Cantilever free vibration: three cameras overlap the laser displacement sensor"></td>
-</tr><tr>
-<td><sub>Three cameras tracking markers on floors 1, 3 and 5 of a shear-building model.</sub></td>
-<td><sub>Cantilever free vibration: all three cameras overlap the laser displacement sensor (LDS).</sub></td>
-</tr></table>
+<p align="center"><img src="docs/figures/architecture.png" width="720" alt="Architecture: camera nodes with Chrony clocks, ROS processing node (pose estimation, time synchronization, coordinate transform, displacement tracking), GUI, logging and digital twin"></p>
+<p align="center"><sub>System architecture (from the PhD dissertation, Fig. 3.1).</sub></p>
 
 ## Results (laboratory validation against a laser displacement sensor)
 
@@ -24,9 +19,26 @@ ROS Noetic workspace for a **software-synchronised, multi-camera vision system**
 
 Specimens: a cantilever, a box on a shaking table, and a five-storey shear-building model.
 
-## System
+<table>
+<tr>
+<td width="50%"><img src="docs/figures/result_cantilever_free_vibration.png" alt="Cantilever free vibration: three cameras overlap the laser"></td>
+<td width="50%"><img src="docs/figures/result_shear_building_sweep.png" alt="Shear building top floor, 0-30 Hz sine sweep: three cameras overlap the laser"></td>
+</tr>
+<tr>
+<td align="center"><sub>Cantilever, free vibration: three cameras vs. laser (LDS)</sub></td>
+<td align="center"><sub>Shear building, top floor, 0–30 Hz sine sweep</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/figures/result_fdd_spectrum.png" alt="Frequency domain decomposition singular-value spectrum with five identified modes"></td>
+<td width="50%" align="center"><img src="docs/figures/setup_shear_building.jpg" width="230" alt="Three cameras tracking AprilTag markers on a five-storey shear-building model"></td>
+</tr>
+<tr>
+<td align="center"><sub>Shear building: five modes identified from camera data (FDD), within 4 % of the updated model</sub></td>
+<td align="center"><sub>Lab setup: three cameras, markers on floors 1, 3 and 5</sub></td>
+</tr>
+</table>
 
-<p align="center"><img src="docs/figures/architecture.png" width="420" alt="System architecture: sensing, estimation, experiment control, post-processing"></p>
+## System
 
 ```
  camera i ──► /sony_cam{i}/image_raw ──► AprilTag node ──► /sony_cam{i}/.../fiducial_transforms ─┐
@@ -38,6 +50,8 @@ Specimens: a cantilever, a box on a shaking table, and a five-storey shear-build
 - **Hardware:** 3 × Sony RX10 IV (nominal 60 fps, 1920 × 1080), 3 × Intel NUC 13 Pro, Ethernet.
 - **Time synchronisation:** Chrony host-clock discipline, capture-time header stamps, and `message_filters` ApproximateTime tuple formation (queue 10, slop 10 ms).
 - **Detection:** AprilTag `tag36h11` (20 mm by default) via `pupil_apriltags`. The reference pose is averaged over the first 20 frames, followed by outlier rejection and Savitzky–Golay smoothing.
+<p align="center"><img src="docs/figures/sync_tuple_formation.png" width="520" alt="ApproximateTime tuple formation across three camera streams"><br><sub>Tuple formation across three camera streams (ROS ApproximateTime)</sub></p>
+
 - **Operator GUI:** CustomTkinter app for launching cameras and detectors, recording, and live displacement/FFT plots.
 
 ## Packages
